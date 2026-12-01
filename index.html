@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b141b">
-<title>GTcncLAB • Comandi Rapidi</title>
+<title>GTcncLAB • Comandi Rapidi • Versione 2.0</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GTcncLAB">
@@ -85,7 +85,7 @@
 <main class="wrap">
   <header class="header">
     <div>
-      <div class="eyebrow">GTcncLAB / CONTENT STUDIO</div>
+      <div class="eyebrow">GTcncLAB / CONTENT STUDIO · VERSIONE 2.0</div>
       <div class="brand"><em>GT</em>cncLAB <span style="font-weight:500;color:#d4e4ec;font-size:.55em;letter-spacing:0">COMMAND CENTER</span></div>
       <p class="intro">Scegli il formato, copia il comando e incollalo nella chat del tuo progetto ChatGPT. Questa pagina prepara i prompt: non crea direttamente immagini o video.</p>
       <a class="section-link" href="#reel-lab">Reel: struttura e prompt</a>
@@ -129,27 +129,26 @@
       <p class="note">La pagina prepara il comando: la ricerca dello storico viene richiesta a ChatGPT sulle fonti accessibili. Non legge direttamente le chat.</p>
     </section>
     <section class="card reel-card" id="reel-lab" aria-labelledby="hreel">
-      <div class="step">04 / Scrittura e attenzione</div>
+      <div class="step">04 / Nuovo metodo Reel</div>
       <h2 id="hreel">REEL: STRUTTURA E PROMPT</h2>
-      <p class="description">Dal problema d’officina alla soluzione: costruisci il copione, confronta i ganci, prepara il montaggio o rivedi un Reel. Scegli il comando e personalizzalo.</p>
+      <p class="description">Progetta il Reel con il nuovo metodo: beneficio immediato, prima risposta utile, domanda aperta e dimostrazione. Dopo le correzioni, usa il punto 02 nella stessa chat per produrre il video.</p>
       <details class="reel-guide">
-        <summary>La struttura narrativa in otto passaggi</summary>
+        <summary>Il nuovo metodo in sette passaggi</summary>
         <ol class="reel-steps">
           <li><strong>Gancio</strong><span>Mostra un problema concreto.</span></li>
           <li><strong>Beneficio</strong><span>Spiega cosa si imparerà.</span></li>
           <li><strong>Prima risposta</strong><span>Dai subito valore.</span></li>
-          <li><strong>Prima domanda</strong><span>Apri un dubbio pertinente.</span></li>
-          <li><strong>Dimostrazione</strong><span>Mostra la causa.</span></li>
-          <li><strong>Seconda domanda</strong><span>Introduci una condizione.</span></li>
-          <li><strong>Soluzione</strong><span>Chiudi i dubbi e verifica.</span></li>
-          <li><strong>Invito finale</strong><span>Chiedi una sola azione.</span></li>
+          <li><strong>Domanda aperta</strong><span>Nasce dalla prima risposta.</span></li>
+          <li><strong>Dimostrazione</strong><span>Rispondi e spiega il perché.</span></li>
+          <li><strong>Soluzione operativa</strong><span>Consegna un controllo pratico.</span></li>
+          <li><strong>Chiusura e CTA</strong><span>Mantieni la promessa e chiedi una sola azione.</span></li>
         </ol>
-        <p class="reel-help">Una domanda aperta crea un motivo per continuare: riceve sempre risposta nel Reel. Per un tema semplice basta un solo passaggio di domanda e risposta.</p>
+        <p class="reel-help">Dai una prima risposta prima del loop e chiudi tutte le domande nello stesso Reel. Un ulteriore loop è facoltativo, solo se utile e risolto. Durata indicativa 35–50 secondi; la copertina di 3 secondi è già il gancio, senza una seconda introduzione.</p>
       </details>
       <div class="reel-fields">
         <div class="field"><label for="reelMode">COMANDO</label><select id="reelMode" aria-describedby="reelModeHelp"><option value="SCRIPT">PROGETTA IL REEL</option><option value="HOOKS">TROVA IL GANCIO — 9 aperture</option><option value="EDIT">PREPARA IL MONTAGGIO</option><option value="REVIEW">REVISIONA IL REEL</option></select><p class="reel-help" id="reelModeHelp" aria-live="polite">Crea storyboard, parlato e didascalia a partire dall’argomento.</p></div>
         <div class="field"><label for="reelTopic">ARGOMENTO</label><input id="reelTopic" value="AUTO" placeholder="AUTO oppure un tema specifico" autocomplete="off"></div>
-        <div class="field"><label for="reelGoal">OBIETTIVO PRINCIPALE</label><select id="reelGoal"><option value="SALVATAGGI">SALVATAGGI — contenuto da consultare</option><option value="CONDIVISIONI">CONDIVISIONI — utile ai colleghi</option><option value="NUOVI FOLLOWER">NUOVI FOLLOWER — scoperta del canale</option><option value="CONTATTI PROFESSIONALI">CONTATTI PROFESSIONALI — richieste di consulenza</option></select></div>
+        <div class="field"><label for="reelGoal">OBIETTIVO PRINCIPALE</label><select id="reelGoal"><option value="SALVATAGGI">SALVATAGGI — contenuto da consultare</option><option value="CONDIVISIONI">CONDIVISIONI — utile ai colleghi</option><option value="NUOVI FOLLOWER" selected>NUOVI FOLLOWER — scoperta del canale</option><option value="CONTATTI PROFESSIONALI">CONTATTI PROFESSIONALI — richieste di consulenza</option></select></div>
         <div class="field"><label for="reelDuration">DURATA INDICATIVA</label><select id="reelDuration"><option value="30–35 secondi">30–35 secondi</option><option value="35–50 secondi" selected>35–50 secondi</option><option value="50–65 secondi">50–65 secondi</option></select></div>
       </div>
       <div class="field"><label for="reelExtra">NOTE AGGIUNTIVE (FACOLTATIVE)</label><input id="reelExtra" placeholder="Es. copertina 3 secondi, confronto prima/dopo…" autocomplete="off"></div>
@@ -160,7 +159,7 @@
     </section>
   </div>
   <aside class="note"><strong>Importante:</strong> il comando di generazione richiede il Prompt Master nelle <b>Istruzioni</b> o nelle <b>Fonti</b> del progetto. Il comando di produzione usa il contenuto già scritto <b>nella stessa chat</b> e i tre file MASTER PRODUZIONE caricati tra le Fonti. In una chat nuova, senza quel contenuto, non può recuperarlo automaticamente.</aside>
-  <p class="footer">GTcncLAB • CNC / FANUC / MACRO B / METROLOGIA • Nessun dato inviato a server esterni</p>
+  <p class="footer">GTcncLAB • Versione 2.0 • CNC / FANUC / MACRO B / METROLOGIA • Nessun dato inviato a server esterni</p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -179,17 +178,16 @@
     var extra=$('reelExtra').value.trim();
     var modes={
       SCRIPT:{title:'PROGETTA IL REEL',filename:'PROGETTO',help:'Crea storyboard, parlato e didascalia a partire dall’argomento.',body:[
-        'Agisci come autore e regista dei Reel tecnici GTcncLAB. Progetta un Reel originale con questa progressione:',
-        '1. GANCIO: mostra subito un problema, un confronto concreto o un risultato inatteso verificato.',
+        'Agisci come autore e regista dei Reel tecnici GTcncLAB. Progetta un Reel originale seguendo il nuovo metodo obbligatorio: GANCIO → BENEFICIO → PRIMA RISPOSTA → DOMANDA APERTA → DIMOSTRAZIONE → SOLUZIONE OPERATIVA → CHIUSURA E CTA.',
+        '1. GANCIO: nei primi 0–3 secondi mostra un problema, un confronto concreto o un risultato inatteso verificato. Prevedi una copertina iniziale di 3 secondi, salvo diversa indicazione: costituisce già il gancio, senza una seconda introduzione.',
         '2. BENEFICIO: spiega in una frase cosa saprà verificare lo spettatore.',
-        '3. CORPO 1: dai già una prima risposta utile.',
-        '4. LOOP 1: apri una domanda precisa che nasce dalla prima risposta.',
-        '5. CORPO 2: rispondi con una dimostrazione visiva e spiega il perché.',
-        '6. LOOP 2: introduci una condizione o un’eccezione pertinente.',
-        '7. CORPO 3: chiudi tutte le domande e consegna una verifica pratica.',
-        '8. INVITO FINALE: chiedi una sola azione coerente con l’obiettivo scelto.',
-        'Se il tema è semplice, elimina il secondo loop. Ogni domanda aperta deve ricevere risposta nel Reel. Evita saluti, presentazioni generiche e anticipazioni vuote. Come ipotesi editoriale da testare, fai arrivare una prima informazione utile entro 10–15 secondi. Non diluire il contenuto per raggiungere la durata.',
-        'OUTPUT: tabella con tempo stimato, parlato esatto, testo a schermo, visual e domanda aperta/risposta; poi parlato continuo pronto per HeyGen, didascalia con esattamente 5 hashtag, primo commento e fonti tecniche. Stima i tempi sul parlato reale senza accelerarlo artificialmente.'
+        '3. PRIMA RISPOSTA — CORPO 1: dai subito una prima informazione utile, un criterio o un confronto verificato, prima di aprire il loop.',
+        '4. DOMANDA APERTA — LOOP: apri una domanda tecnica precisa che nasce dalla prima risposta e introduce ciò che resta da capire.',
+        '5. DIMOSTRAZIONE — CORPO 2: rispondi alla domanda con un disegno, una misura, una formula, un confronto o codice verificato. Spiega il perché e coordina il parlato con ciò che appare a schermo.',
+        '6. SOLUZIONE OPERATIVA: presenta un controllo o un metodo pratico applicabile, precisando ipotesi e limiti. Non inventare prestazioni misurate.',
+        '7. CHIUSURA E CTA: completa la promessa del gancio e risolvi tutte le domande aperte. Inserisci una sola CTA coerente con l’obiettivo: per nuovi follower invita a seguire GTcncLAB indicando un beneficio concreto; per salvataggi invita a salvare il controllo pratico.',
+        'Ogni domanda aperta deve ricevere risposta nello stesso Reel. Un ulteriore loop è ammesso solo se utile e risolto prima della chiusura. Evita attese artificiali, saluti e presentazioni generiche. Non rimandare la soluzione a un altro contenuto e non diluire il copione per raggiungere la durata. I sette passaggi narrativi non impongono esattamente sette clip. Stima i tempi sul parlato naturale e lascia alle slide il tempo necessario alla lettura.',
+        'OUTPUT: A scheda editoriale con categoria, problema, obiettivo e durata stimata; B tre hook con scelta motivata; C storyboard con funzione narrativa, tempo stimato, parlato esatto, testo a schermo, visual, presenza di Gian, formule/codice, transizione e domanda aperta/risposta; D contenuto tecnico verificato con ipotesi e limiti, più parlato integrale continuo pronto per HeyGen; E didascalia con esattamente 5 hashtag e primo commento; F controllo qualità e fonti tecniche. Verifica beneficio esplicito, prima risposta prima del loop, domande risolte, promessa mantenuta, leggibilità e una sola CTA. Non avviare ancora la produzione.'
       ]},
       HOOKS:{title:'TROVA IL GANCIO',filename:'GANCI',help:'Genera 9 aperture e seleziona 3 candidati da confrontare sullo stesso contenuto.',body:[
         'Genera 9 aperture originali: 3 basate su un errore riconoscibile, 3 su una domanda tecnica concreta, 3 su un confronto visivo o risultato inatteso verificato.',
@@ -203,7 +201,7 @@
         'Alterna Gian a schermo pieno e dimostrazioni tecniche leggibili. Ogni cambio di inquadratura coincide con una nuova informazione, un confronto o una risposta. Non imporre tagli ogni numero fisso di secondi. Mostra l’elemento nel momento in cui viene nominato.',
         'Lascia visibili quote, formule e G-code per il tempo necessario alla lettura. Se una slide è troppo densa, dividila e riduci il testo. Evita sovrapposizioni fra avatar, disegno, logo e sottotitoli.',
         'Sottotitoli bianchi in brevi gruppi di senso, massimo due righe, evidenziazione selettiva e senza riquadro nero pieno. Testi lontani dalle aree occupate dall’interfaccia Instagram, da verificare in anteprima. Voce naturale e comprensibile; musica subordinata al parlato.',
-        'Se richiesta, integra gancio e parlato nella copertina di 3–4 secondi; se il master prevede una copertina senza parlato, presenta questa come variante da approvare. L’eventuale animazione finale del logo accompagna la chiusura senza allungare il copione.',
+        'Mantieni la copertina iniziale approvata; per nuovi progetti prevedi 3 secondi salvo diversa indicazione. La copertina costituisce già il gancio: non aggiungere una seconda introduzione. Conserva la struttura approvata e chiudi ogni domanda aperta. L’eventuale animazione finale del logo accompagna la chiusura senza allungare il copione.',
         'OUTPUT per scena: durata stimata, asset necessario, inquadratura, movimento, testo, sottotitolo, frase parlata e transizione. Distingui materiali disponibili e materiali da creare. Non rigenerare il logo originale. Produci ora il piano, non il video.'
       ]},
       REVIEW:{title:'REVISIONA IL REEL',filename:'REVISIONE',help:'Usa il copione o il video nella stessa chat; allega gli Insights solo se disponibili.',body:[
@@ -217,8 +215,8 @@
     };
     var selected=modes[mode];
     var context=mode==='EDIT'||mode==='REVIEW';
-    var text='GTcncLAB — '+selected.title+'\nFASE: PROGETTAZIONE / ANALISI\nFORMATO: REEL\nARGOMENTO: '+(context && topic==='AUTO'?'Riprendi dal contenuto approvato o allegato':topic)+'\nOBIETTIVO PRINCIPALE: '+goal+'\nDURATA INDICATIVA: '+duration+' (punto di partenza da testare, modificabile per chiarezza)';
-    text+='\n\nApplica le istruzioni del progetto e PROMPT_MASTER_GTcncLAB.md se effettivamente disponibile; segnalane l’assenza senza inventarne il contenuto. Pubblico: fresatori, programmatori CNC, attrezzisti e tecnici di officina.';
+    var text='GTcncLAB — '+selected.title+'\nVERSIONE TEMPLATE: 2.0\nFASE: '+(mode==='SCRIPT'?'PROGETTAZIONE':'PROGETTAZIONE / ANALISI')+'\nFORMATO: REEL\nARGOMENTO: '+(context && topic==='AUTO'?'Riprendi dal contenuto approvato o allegato':topic)+'\nOBIETTIVO PRINCIPALE: '+goal+'\nDURATA INDICATIVA: '+duration+' (punto di partenza da testare, modificabile per chiarezza)';
+    text+='\n\nApplica le istruzioni del progetto e PROMPT_MASTER_GTcncLAB.md aggiornato alla versione 1.2 del 01/12/2026 o successiva, se effettivamente disponibile. Riconosci i suffissi di caricamento come (1) o (2) confrontando versione e contenuto; se manca il master, segnalalo senza inventarne il contenuto. Pubblico: fresatori, programmatori CNC, attrezzisti e tecnici di officina.';
     text+='\n\n'+selected.body.join('\n\n');
     text+='\n\nIDENTITÀ E RIGORE\nStile GTcncLAB: fondo antracite, hook arancio/giallo fuoco, quote e traiettorie ciano, massimo due frasi brevi per schermata. Usa Gian e la voce Gianlu quando previsti e realmente disponibili; non inventare ID o accessi. Verifica fatti tecnici, formule, unità, segni, ipotesi e specificità del controllo su fonti primarie; separa dati, esempi e ipotesi. Non dichiarare una lavorazione verificata in macchina se non lo è. Nessuna promessa di viralità. Non avviare immagini, audio, video o servizi a pagamento in questa fase e non dichiarare generati file soltanto progettati.';
     if(!context)text+='\n\n'+duplicateRule;
