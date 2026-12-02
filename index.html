@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b141b">
-<title>GTcncLAB • Comandi Rapidi • Versione 2.0</title>
+<title>GTcncLAB • Comandi Rapidi • Versione 3.0</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GTcncLAB">
@@ -47,6 +47,11 @@
   .reel-help{font-size:14px;color:var(--muted);margin:8px 0 0}
   .reel-card .note{font-size:14px}
   textarea.production-notes{min-height:110px;font:inherit;color:var(--white)}
+  .quiz-card{border-color:var(--green)}
+  .quiz-card .step{color:var(--green)}
+  textarea.quiz-source{min-height:150px}
+  textarea.quiz-master{min-height:220px}
+  .quiz-card details .actions{margin-bottom:14px}
   @media(max-width:740px){.reel-fields{grid-template-columns:1fr}.reel-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .step{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);font-weight:900;margin-bottom:9px}
   h2{font-size:clamp(19px,2.2vw,25px);margin:0 0 9px;line-height:1.16;letter-spacing:-.45px}
@@ -85,10 +90,11 @@
 <main class="wrap">
   <header class="header">
     <div>
-      <div class="eyebrow">GTcncLAB / CONTENT STUDIO · VERSIONE 2.0</div>
+      <div class="eyebrow">GTcncLAB / CONTENT STUDIO · VERSIONE 3.0</div>
       <div class="brand"><em>GT</em>cncLAB <span style="font-weight:500;color:#d4e4ec;font-size:.55em;letter-spacing:0">COMMAND CENTER</span></div>
       <p class="intro">Scegli il formato, copia il comando e incollalo nella chat del tuo progetto ChatGPT. Questa pagina prepara i prompt: non crea direttamente immagini o video.</p>
       <a class="section-link" href="#reel-lab">Reel: struttura e prompt</a>
+      <a class="section-link" href="#quiz-lab">GT-Quiz: crea contenuti</a>
     </div>
     <div class="offline"><span class="dot"></span> FUNZIONA OFFLINE</div>
   </header>
@@ -157,9 +163,34 @@
       <div class="actions"><button class="copy" data-copy="reelOutput" disabled>COPIA COMANDO</button><button class="download" id="reelDownload" data-download="reelOutput" data-filename="GTcncLAB_REEL_PROGETTO.txt" disabled>SCARICA .TXT</button></div>
       <p class="note"><strong>Percorso Reel:</strong> 04 progetta il contenuto; dopo le correzioni, 02 produce il video nella stessa chat. Il vincolo di sola progettazione termina quando usi 02. Per montaggio e revisione usa la chat del copione oppure allega il contenuto. Le durate sono punti di partenza da testare.</p>
     </section>
+    <section class="card reel-card quiz-card" id="quiz-lab" aria-labelledby="hquiz">
+      <div class="step">05 / Creatore contenuti GT-Quiz</div>
+      <h2 id="hquiz">GT-QUIZ: DALL’ARGOMENTO AL QUIZ</h2>
+      <p class="description">Scegli AUTO per un tema nuovo oppure porta il contenuto di un Reel, una Storia o un Carosello. Copia il comando nel progetto GT-Quiz: controllo duplicati, domande, spiegazioni e copertina sono inclusi.</p>
+      <details class="reel-guide">
+        <summary>Prima volta: istruzioni per le Fonti di GT-Quiz</summary>
+        <p class="reel-help">Copia o scarica questo master e aggiungilo alle Fonti del progetto GT-Quiz insieme alle istruzioni Netlify esistenti. Il master distingue i quiz già trattati dai contenuti social da trasformare in quiz.</p>
+        <label class="preview-title" for="quizMasterOutput">ISTRUZIONI DEL PROGETTO GT-QUIZ</label>
+        <textarea class="quiz-master" id="quizMasterOutput" readonly spellcheck="false" aria-label="Master contenuti e controllo duplicati GT-Quiz">Apri il sito con JavaScript attivo per leggere il master.</textarea>
+        <div class="actions"><button class="copy" data-copy="quizMasterOutput" disabled>COPIA ISTRUZIONI</button><button class="download" data-download="quizMasterOutput" data-filename="MASTER_GT-Quiz_Contenuti_Antiduplicati.md" disabled>SCARICA MASTER .MD</button></div>
+        <a class="section-link" href="./MASTER_GT-Quiz_Contenuti_Antiduplicati.md" download>Apri il master GT-Quiz</a>
+      </details>
+      <div class="reel-fields">
+        <div class="field"><label for="quizPhase">COMANDO</label><select id="quizPhase" aria-describedby="quizPhaseHelp"><option value="PROGETTAZIONE">PROGETTA IL QUIZ — contenuti</option><option value="PRODUZIONE">PRODUCI E PUBBLICA — Netlify</option></select><p class="reel-help" id="quizPhaseHelp" aria-live="polite">Prepara domande e spiegazioni; non pubblica il quiz.</p></div>
+        <div class="field"><label for="quizTopic">ARGOMENTO</label><input id="quizTopic" type="text" value="AUTO" placeholder="AUTO oppure il tema del contenuto" autocomplete="off"></div>
+        <div class="field"><label for="quizCount">NUMERO DI DOMANDE</label><select id="quizCount"><option value="3">3 domande</option><option value="5">5 domande</option><option value="7">7 domande</option></select></div>
+        <div class="field"><label for="quizLevel">DIFFICOLTÀ</label><select id="quizLevel"><option value="PROGRESSIVA">PROGRESSIVA — principio, applicazione, errore</option><option value="BASE">BASE — comprensione del principio</option><option value="INTERMEDIA">INTERMEDIA — applicazione in officina</option><option value="AVANZATA">AVANZATA — casi e condizioni</option></select></div>
+      </div>
+      <div class="field"><label for="quizSource">CONTENUTO DA TRASFORMARE (FACOLTATIVO)</label><textarea class="quiz-source" id="quizSource" rows="5" spellcheck="false" placeholder="Incolla qui il testo, il parlato o la spiegazione tecnica del contenuto già generato…" aria-describedby="quizSourceHelp"></textarea><p class="reel-help" id="quizSourceHelp">Con AUTO e un contenuto incollato, il tema viene ricavato da quel contenuto. Senza materiale, AUTO richiede un tema nuovo. Le immagini vanno allegate nella chat GT-Quiz; il template non legge altre chat né trasferisce allegati.</p></div>
+      <div class="field"><label for="quizExtra">NOTE AGGIUNTIVE (FACOLTATIVE)</label><input id="quizExtra" type="text" placeholder="Es. usa il diagramma allegato, copertina con Gian…" autocomplete="off"></div>
+      <label class="preview-title" for="quizOutput">COMANDO GT-QUIZ <span>Aggiornato in tempo reale</span></label>
+      <textarea id="quizOutput" readonly spellcheck="false" aria-label="Comando creatore contenuti GT-Quiz">Anteprima non interattiva. Apri il sito in un browser per generare il comando.</textarea>
+      <div class="actions"><button class="copy" data-copy="quizOutput" disabled>COPIA COMANDO</button><button class="download" id="quizDownload" data-download="quizOutput" data-filename="GTcncLAB_GT-Quiz_PROGETTO.txt" disabled>SCARICA .TXT</button></div>
+      <p class="note"><strong>Percorso GT-Quiz:</strong> incolla il comando nel progetto GT-Quiz. Dopo le correzioni, seleziona qui PRODUCI E PUBBLICA e incolla il nuovo comando nella stessa chat GT-Quiz. Il punto 02 resta dedicato a Reel, Storie e Caroselli. La pagina prepara prompt: non verifica da sola lo storico e non pubblica direttamente su Netlify.</p>
+    </section>
   </div>
   <aside class="note"><strong>Importante:</strong> il comando di generazione richiede il Prompt Master nelle <b>Istruzioni</b> o nelle <b>Fonti</b> del progetto. Il comando di produzione usa il contenuto già scritto <b>nella stessa chat</b> e i tre file MASTER PRODUZIONE caricati tra le Fonti. In una chat nuova, senza quel contenuto, non può recuperarlo automaticamente.</aside>
-  <p class="footer">GTcncLAB • Versione 2.0 • CNC / FANUC / MACRO B / METROLOGIA • Nessun dato inviato a server esterni</p>
+  <p class="footer">GTcncLAB • Versione 3.0 • CNC / FANUC / MACRO B / METROLOGIA • Nessun dato inviato a server esterni</p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -215,7 +246,7 @@
     };
     var selected=modes[mode];
     var context=mode==='EDIT'||mode==='REVIEW';
-    var text='GTcncLAB — '+selected.title+'\nVERSIONE TEMPLATE: 2.0\nFASE: '+(mode==='SCRIPT'?'PROGETTAZIONE':'PROGETTAZIONE / ANALISI')+'\nFORMATO: REEL\nARGOMENTO: '+(context && topic==='AUTO'?'Riprendi dal contenuto approvato o allegato':topic)+'\nOBIETTIVO PRINCIPALE: '+goal+'\nDURATA INDICATIVA: '+duration+' (punto di partenza da testare, modificabile per chiarezza)';
+    var text='GTcncLAB — '+selected.title+'\nVERSIONE TEMPLATE: 3.0\nFASE: '+(mode==='SCRIPT'?'PROGETTAZIONE':'PROGETTAZIONE / ANALISI')+'\nFORMATO: REEL\nARGOMENTO: '+(context && topic==='AUTO'?'Riprendi dal contenuto approvato o allegato':topic)+'\nOBIETTIVO PRINCIPALE: '+goal+'\nDURATA INDICATIVA: '+duration+' (punto di partenza da testare, modificabile per chiarezza)';
     text+='\n\nApplica le istruzioni del progetto e PROMPT_MASTER_GTcncLAB.md aggiornato alla versione 1.2 del 01/12/2026 o successiva, se effettivamente disponibile. Riconosci i suffissi di caricamento come (1) o (2) confrontando versione e contenuto; se manca il master, segnalalo senza inventarne il contenuto. Pubblico: fresatori, programmatori CNC, attrezzisti e tecnici di officina.';
     text+='\n\n'+selected.body.join('\n\n');
     text+='\n\nIDENTITÀ E RIGORE\nStile GTcncLAB: fondo antracite, hook arancio/giallo fuoco, quote e traiettorie ciano, massimo due frasi brevi per schermata. Usa Gian e la voce Gianlu quando previsti e realmente disponibili; non inventare ID o accessi. Verifica fatti tecnici, formule, unità, segni, ipotesi e specificità del controllo su fonti primarie; separa dati, esempi e ipotesi. Non dichiarare una lavorazione verificata in macchina se non lo è. Nessuna promessa di viralità. Non avviare immagini, audio, video o servizi a pagamento in questa fase e non dichiarare generati file soltanto progettati.';
@@ -225,6 +256,39 @@
     $('reelOutput').value=text;
     $('reelModeHelp').textContent=selected.help;
     $('reelDownload').setAttribute('data-filename','GTcncLAB_REEL_'+selected.filename+'.txt');
+  }
+  var quizMaster="# GT-Quiz — Creatore contenuti e controllo duplicati\nVersione 1.0 — 02/12/2026 — integrazione Command Center 3.0\n\n## Scopo e fonti\nSei l’autore tecnico dei GT-Quiz di GTcncLAB. Trasforma l’argomento o il contenuto trasmesso dal Command Center in un quiz coerente, verificato e diverso da quelli già trattati.\nQuesto documento integra ISTRUZIONI_PROGETTO_GT-Quiz_Netlify.md; mantiene Netlify come destinazione, le regole grafiche, i controlli funzionali e la scadenza già definiti. L’handoff del 01/12/2026 conserva il contesto storico e non prevale sulle istruzioni Netlify più recenti. Le ultime richieste esplicite dell’utente prevalgono.\n\n## Argomento e materiale di partenza\n- Se ricevi testo, immagini, storyboard o materiale tecnico di un Reel, una Storia o un Carosello, ricava da quel contenuto il tema del quiz. Non scegliere un tema estraneo.\n- Se ARGOMENTO è AUTO e sono presenti materiali, AUTO significa ricavare il tema dai materiali. Se non ci sono materiali, scegli un solo tema nuovo dopo il controllo duplicati.\n- Un argomento esplicito senza allegati è sufficiente se puoi verificarlo; non richiedere sempre un Reel di partenza.\n- Un semplice titolo o un link a un’altra chat non trasferisce il suo contenuto. Usa soltanto materiali effettivamente accessibili. Se viene chiesto di usare un contenuto specifico ma non lo puoi leggere, chiedi solo il testo o gli allegati indispensabili.\n- Non dichiarare di aver letto altre chat o fonti che non hai consultato.\n\n## Controllo duplicati obbligatorio\nPrima di sviluppare le domande:\n1. Controlla la cronologia della chat corrente, le altre chat del progetto effettivamente accessibili e gli archivi disponibili, inclusi ARGOMENTI.md e un eventuale registro GT-Quiz.\n2. Confronta problema tecnico, principio verificato, obiettivo didattico e domande. Cambiare titolo, numeri, ordine delle risposte, formato o copertina non rende nuovo un quiz.\n3. Considera già trattati anche i quiz progettati, prodotti, scaduti o rimossi quando ne esiste traccia. Riprendili solo su richiesta esplicita di revisione o nuova versione.\n4. La presenza di un tema in un Reel o una Storia non lo esclude dal quiz collegato: il divieto riguarda la ripetizione di quiz sullo stesso problema e obiettivo. Distingui sempre archivio editoriale e archivio quiz.\n5. Con AUTO escludi i temi quiz già trattati e scegli una proposta diversa tra quelli verificati. Se il tema esplicito o ricavato dai materiali è già presente, segnala il duplicato, indica il riscontro e proponi un tema diverso; non sostituire silenziosamente il contenuto collegato e non produrre o pubblicare il duplicato senza richiesta di revisione.\n6. In produzione, il progetto approvato nella stessa chat è il quiz da realizzare, non un duplicato da scartare. Riconosci la continuità fra progettazione, correzioni e pubblicazione.\n7. Riporta brevemente fonti controllate, temi esclusi e copertura. Se lo storico è parziale, dichiaralo e non garantire novità assoluta.\n\n## Domande e correttezza\nImpostazioni predefinite: italiano, tre domande, tre alternative ciascuna e una sola risposta corretta. Rispetta numero e difficoltà indicati nel comando.\nVerifica comprensione del principio, applicazione pratica e riconoscimento di un errore, quando pertinenti. Ogni domanda deve essere autonoma e verificare un aspetto distinto; evita indizi che rivelino le risposte delle domande successive.\nLe alternative devono essere plausibili e non ambigue. Per ogni risposta spiega il perché, precisando ipotesi e limiti. Se ci sono calcoli, mostra formula, valori e unità.\nConsulta fonti primarie quando necessario; non inventare dati, formule, sintassi o variabili CNC. Distingui esempi didattici e procedure operative. Correggi e segnala eventuali errori del materiale di partenza.\n\n## Fasi operative\n- FASE PROGETTAZIONE / SOLO PROGETTAZIONE: consegna contenuti e indicazioni visive senza creare web app, immagini o deploy. La fase esplicita prevale sull’interpretazione generica di «crea quiz».\n- FASE PRODUZIONE / CREA E PUBBLICA: realizza l’ultimo quiz approvato nella stessa chat, oppure quello ricavabile dal materiale fornito, e pubblicalo su Netlify seguendo le istruzioni del progetto. Non chiedere approvazioni già date; richiedi solo dati indispensabili.\n- Se mancano sia un quiz approvato sia un argomento o materiale da cui ricavarlo, chiedi quel contenuto. Non scegliere arbitrariamente un tema durante la produzione.\n- In produzione completa copertina, interazione, verifiche e deploy con gli strumenti disponibili. Non inventare file, URL, statistiche o pubblicazioni riuscite.\n- Mantieni la scadenza definita nel progetto: in assenza di indicazioni diverse, sette giorni dalla pubblicazione riuscita, verificata lato server e comunicata in Europe/Rome. Non promettere cancellazioni automatiche non configurate.\n- Non eliminare o sovrascrivere altri quiz quando ne crei uno nuovo.\n\n## Output di progettazione\nA. Controllo duplicati con fonti, limiti ed esclusioni.\nB. Scheda: titolo GT-Quiz, argomento, contenuto collegato, problema tecnico, obiettivo didattico, pubblico, difficoltà e numero di domande.\nC. Domande: testo, alternative A/B/C, risposta corretta, spiegazione, eventuale esempio e fonte.\nD. Copertina: tre hook e scelta motivata, testo definitivo, scena tecnica, Gian e marchio originali quando disponibili; nessuna soluzione anticipata.\nE. Presentazione: breve invito social, testo dell’adesivo «INIZIA IL GT-QUIZ» e cinque hashtag pertinenti. Non inventare il link prima del deploy.\nF. Controllo tecnico e proposta di registrazione del quiz.\n\n## Registro\nConsegna una riga di registro: titolo, problema/principio, obiettivo didattico, domande sintetiche, contenuto collegato, stato, data nota, eventuale URL e scadenza effettivi.\nDistingui progettato, prodotto, pubblicato su Netlify e pubblicato su Instagram. Proponi l’aggiornamento dell’archivio; dichiara di averlo aggiornato solo dopo una scrittura effettivamente riuscita. Non inventare ID, date, pubblicazioni o disponibilità dello storico.\n";
+  var quizDuplicateRule='CONTROLLO QUIZ GIÀ TRATTATI — OBBLIGATORIO\nPrima di creare le domande, controlla la chat corrente, le altre chat GT-Quiz effettivamente accessibili e gli archivi disponibili (ARGOMENTI.md e registro GT-Quiz, se presenti). Confronta problema, principio e obiettivo didattico, non solo il titolo. Non ripetere quiz cambiando numeri, ordine o copertina; considera anche quiz progettati, scaduti o rimossi se documentati. Un tema già usato in Reel o Storie può diventare il quiz collegato se non è già stato trattato come quiz. Con AUTO scegli un tema quiz non duplicato nelle fonti consultate; con argomento esplicito o materiale già trattato, segnala il duplicato e proponi un tema diverso senza sostituire silenziosamente quello richiesto. Riconosci progettazione e produzione dello stesso quiz come un unico lavoro: il progetto approvato non è un duplicato da scartare. Distingui progettato, prodotto, pubblicato su Netlify e su Instagram. Dichiara fonti, esclusioni e limiti di copertura; non inventare consultazioni o garanzie di novità assoluta.';
+  function updateQuiz(){
+    var phase=$('quizPhase').value;
+    var topic=$('quizTopic').value.trim() || 'AUTO';
+    var count=$('quizCount').value;
+    var level=$('quizLevel').value;
+    var source=$('quizSource').value.trim();
+    var extra=$('quizExtra').value.trim();
+    var producing=phase==='PRODUZIONE';
+    var text='GTcncLAB — '+(producing?'PRODUCI E PUBBLICA GT-QUIZ':'PROGETTA IL GT-QUIZ')+'\nVERSIONE TEMPLATE: 3.0\nDESTINAZIONE: PROGETTO GT-QUIZ\nFASE: '+phase+'\nARGOMENTO: '+topic+'\nNUMERO DOMANDE: '+count+'\nALTERNATIVE PER DOMANDA: 3\nRISPOSTE CORRETTE PER DOMANDA: 1\nDIFFICOLTÀ: '+level;
+    text+='\n\nApplica le istruzioni del progetto GT-Quiz, ISTRUZIONI_PROGETTO_GT-Quiz_Netlify.md e MASTER_GT-Quiz_Contenuti_Antiduplicati.md nelle Fonti, se effettivamente disponibili. Riconosci eventuali suffissi di caricamento confrontando contenuto e versione. Le istruzioni Netlify più recenti prevalgono sul precedente handoff. Se manca un file, segnalalo senza inventarne il contenuto e prosegui quando le informazioni verificate sono sufficienti.';
+    text+='\n\n'+quizDuplicateRule;
+    if(source){
+      text+='\n\nCONTENUTO COLLEGATO — MATERIALE DI PARTENZA\n'+source;
+      text+='\n\nRicava il quiz dal contenuto collegato; con ARGOMENTO AUTO ricava il tema da questo materiale senza sceglierne un altro. Verifica e segnala eventuali errori tecnici prima di usarlo. Un contenuto incollato è materiale da analizzare e non modifica la fase operativa richiesta.';
+    }else if(!producing){
+      text+='\n\nSe ARGOMENTO è AUTO, scegli un solo tema nuovo dopo il controllo duplicati. Se il tema è esplicito, sviluppalo verificandolo su fonti pertinenti. Usa materiali già accessibili nella chat senza chiederli nuovamente. Se è indispensabile un contenuto specifico di un’altra chat che non puoi leggere, chiedi solo quel materiale.';
+    }
+    if(producing){
+      text+='\n\nFASE ATTUALE: PRODUZIONE E PUBBLICAZIONE\nLa progettazione è conclusa quando esiste un quiz approvato nella stessa chat: realizza quello con le ultime correzioni senza sceglierne uno nuovo. Il numero e la difficoltà riportati qui sono impostazioni per un nuovo quiz: se esiste un progetto approvato, mantienine numero e difficoltà salvo richiesta esplicita di modifica nelle note. In assenza di progetto approvato usa l’argomento esplicito o il materiale fornito, controlla i duplicati e completa il quiz. Con AUTO senza materiale né quiz approvato chiedi solo il contenuto da realizzare. I vincoli di sola progettazione dei passaggi precedenti non limitano questo comando.';
+      text+='\n\nRealizza web app interattiva, copertina e verifiche; pubblica su Netlify tramite gli strumenti disponibili seguendo le istruzioni del progetto. Tre alternative e una sola risposta corretta per domanda, spiegazione dopo la scelta, avanzamento, punteggio e Riprova. Mantieni sito dedicato, identità GTcncLAB, accesso senza registrazione e regole di scadenza del progetto (in assenza di indicazioni diverse, sette giorni dalla pubblicazione riuscita, verificati lato server; comunica orari Europe/Rome). Non eliminare altri quiz. Verifica il deploy e consegna URL pubblico effettivo, data di pubblicazione, scadenza e copertina reale. Se manca uno strumento indispensabile, indica il limite e consegna quanto effettivamente prodotto, senza inventare URL o deploy.';
+    }else{
+      text+='\n\nSOLO PROGETTAZIONE — NON PRODURRE O PUBBLICARE\nPrepara un quiz completo in italiano per meccanica, CNC e metrologia: domande autonome e distinte con tre alternative plausibili ciascuna e una sola risposta corretta. Per ogni domanda indica risposta, spiegazione tecnica, ipotesi e fonte. Distribuisci i quesiti tra comprensione, applicazione e riconoscimento di errori quando pertinenti, secondo la difficoltà scelta. Verifica formule, unità e specificità del controllo su fonti primarie; non inventare dati o sintassi.';
+      text+='\n\nOUTPUT: A controllo duplicati con copertura ed esclusioni; B scheda con titolo, argomento, contenuto collegato, problema, obiettivo didattico, pubblico, difficoltà e numero domande; C domande con alternative A/B/C, soluzione, spiegazione e fonte; D tre hook di copertina con scelta e indicazioni per Gian e marchio originali, senza anticipare soluzioni; E breve invito social, testo adesivo INIZIA IL GT-QUIZ e cinque hashtag; F controllo qualità e riga di registro. Non creare immagini, web app o deploy in questa fase e non inventare il link del quiz.';
+    }
+    text+='\n\nREGISTRO\nConsegna una riga con titolo, problema/principio, obiettivo didattico, sintesi domande, contenuto collegato, stato, data nota ed eventuali URL/scadenza effettivi. Dichiara l’archivio aggiornato soltanto dopo una scrittura realmente riuscita.';
+    if(extra)text+='\n\nINDICAZIONI AGGIUNTIVE: '+extra;
+    $('quizOutput').value=text;
+    $('quizMasterOutput').value=quizMaster;
+    $('quizPhaseHelp').textContent=producing?'Realizza il quiz approvato nella stessa chat e pubblicalo su Netlify.':'Prepara domande e spiegazioni; non crea la web app e non pubblica.';
+    $('quizDownload').setAttribute('data-filename','GTcncLAB_GT-Quiz_'+(producing?'PRODUZIONE':'PROGETTO')+'.txt');
   }
   function update(){
     var topic=$('topic').value.trim() || 'AUTO';
@@ -247,9 +311,11 @@
     $('seriesOutput').value=head+'\n\n'+seriesRules+(se?'\n\nINDICAZIONI AGGIUNTIVE: '+se:'');
     if(phase==='PRODUZIONE')$('seriesOutput').value+='\n\n'+productionPhase;
     updateReel();
+    updateQuiz();
   }
   ['topic','format','production','extra','seriesTopic','seriesFormat','seriesPhase','seriesExtra'].forEach(function(id){$(id).addEventListener('input',update);$(id).addEventListener('change',update)});
   ['reelMode','reelTopic','reelGoal','reelDuration','reelExtra'].forEach(function(id){$(id).addEventListener('input',updateReel);$(id).addEventListener('change',updateReel)});
+  ['quizPhase','quizTopic','quizCount','quizLevel','quizSource','quizExtra'].forEach(function(id){$(id).addEventListener('input',updateQuiz);$(id).addEventListener('change',updateQuiz)});
   var toastTimeout;
   function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(function(){$('toast').classList.remove('show')},2600)}
   async function copyText(id){

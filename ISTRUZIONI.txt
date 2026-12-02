@@ -1,4 +1,4 @@
-GTcncLAB COMMAND CENTER — VERSIONE 2.0
+GTcncLAB COMMAND CENTER — VERSIONE 3.0
 
 1. L’anteprima di un file HTML nell’app ChatGPT o nell’app File di iPhone può bloccare JavaScript. In tal caso l’anteprima mostrerà «ANTEPRIMA NON INTERATTIVA» e non funzioneranno i comandi dinamici.
 2. Decomprimi lo ZIP.
@@ -10,3 +10,4 @@ GTcncLAB COMMAND CENTER — VERSIONE 2.0
 8. Safari: Condividi → Aggiungi alla schermata Home → Apri come app web (se disponibile).
 
 L’app produce comandi testuali, non genera direttamente un post o un Reel. Serve collegarla al progetto ChatGPT che include Prompt Master e file di produzione.
+\n9. GT-Quiz: nel punto 05 copia o scarica il master e aggiungilo alle Fonti del progetto GT-Quiz, insieme alle istruzioni Netlify esistenti. Scegli un argomento o AUTO, numero di domande e difficoltà. Incolla eventualmente il contenuto social di partenza. Copia PROGETTA IL QUIZ nella chat GT-Quiz; dopo le correzioni usa PRODUCI E PUBBLICA nella stessa chat. Il punto 02 non pubblica i quiz. Il controllo duplicati avviene sulle fonti realmente accessibili a ChatGPT, non nel browser del Command Center.\n
