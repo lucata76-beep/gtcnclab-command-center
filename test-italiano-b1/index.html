@@ -106,7 +106,7 @@
  function update(){const a=read();try{localStorage.setItem(STORE,JSON.stringify(a))}catch{};const filled=Object.values(a).filter(Boolean).length;byId('progress').style.width=(filled/35*100)+'%';byId('counter').textContent=`${filled} di 35 risposte compilate`;for(let n=33;n<=35;n++){const w=countWords(a['q'+n]);byId('wc'+n).textContent=`${w} parole (richieste: 12–20)`}}
  document.addEventListener('input',update);document.addEventListener('change',update);update();
  const explanation=(answer,quote)=>`<div class="key">Risposta attesa: <b>${esc(answer)}</b>. ${quote?`Testo: «${esc(quote)}».`:'Informazione assente nel testo.'}</div>`;
- const interpretation=s=>s<=35?'Sotto il livello B1':s<=45?'Livello B1 base (superato)':s<=54?'Livello B1 consolidato':'Livello B1 pieno (pronto per l’avvio al B2)';
+ const interpretation=s=>s<36?'Sotto il livello B1':s<46?'Livello B1 base (superato)':s<55?'Livello B1 consolidato':'Livello B1 pieno (pronto per l’avvio al B2)';
  let graded=false;
  function draw(){const a=read();let p1=0,p2=0;
   const k1=mc.map(q=>{const right=a['q'+q[0]]===q[3];if(right)p1++;return `<div class="question"><b>${q[0]}. ${q[3]} · ${esc(q[2]['ABCD'.indexOf(q[3])])}</b> <span class="status ${right?'ok':'bad'}">${right?'Corretta':'Da rivedere'}</span><p>${esc(q[4])} Errore frequente: ${esc(q[5])}</p></div>`}).join('');
